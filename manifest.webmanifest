@@ -1,0 +1,12 @@
+{
+  "name": "NetWorth Pro",
+  "short_name": "NetWorth",
+  "description": "Private, encrypted net worth tracker with multiple profiles.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0d13",
+  "theme_color": "#4f46e5",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

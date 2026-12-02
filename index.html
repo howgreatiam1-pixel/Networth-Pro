@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>NetWorth Pro</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<meta name="theme-color" content="#f4f5f9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Private, encrypted net worth tracker with multiple profiles.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+</head>
+<body>
+
+<section id="gate" class="gate" hidden>
+  <div class="card gl" id="gateCard">
+    <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M16 7H10a2.5 2.5 0 000 5h4a2.5 2.5 0 010 5H7"/></svg></div>
+    <h2 id="gTitle"></h2>
+    <p class="muted sm" id="gSub"></p>
+    <input id="mp" type="password" placeholder="Master password" autocomplete="current-password">
+    <input id="mp2" type="password" placeholder="Confirm master password" autocomplete="new-password" hidden>
+    <button class="btn primary wide" id="gBtn" data-act="gate" style="margin-top:8px"></button>
+    <p class="sm muted" style="margin-top:16px">Data is encrypted in this browser with AES-256-GCM. If the master password is lost, the data cannot be recovered.</p>
+  </div>
+</section>
+
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M16 7H10a2.5 2.5 0 000 5h4a2.5 2.5 0 010 5H7"/></svg></span>NetWorth Pro</div>
+    <nav id="navS" style="display:flex;flex-direction:column;gap:4px"></nav>
+    <button class="navbtn" data-act="lock" style="margin-top:8px"><span id="icLock"></span>Lock app</button>
+    <div class="side-foot">Encrypted on this device</div>
+  </aside>
+  <main class="main">
+    <div class="strip" id="strip"></div>
+    <header class="top">
+      <div><h1 id="ttl">Dashboard</h1><div class="muted sm" id="sub"></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" data-act="pdf">PDF report</button>
+        <button class="btn" id="refreshBtn" data-act="refresh"><span id="icRef"></span>Refresh prices</button>
+        <button class="btn primary" id="addBtn" data-act="new"><span id="icPlus"></span>Add</button>
+      </div>
+    </header>
+    <div id="banner"></div>
+    <div id="view"></div>
+  </main>
+</div>
+<nav class="bottom" id="navB"></nav>
+
+<dialog id="dlg"></dialog>
+<div id="toast"></div>
+
+
+<script src="js/app.js"></script>
+</body>
+</html>
